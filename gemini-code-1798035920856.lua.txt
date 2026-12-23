@@ -1,0 +1,636 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SourPatchKidz"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = playerGui
+
+local shadow = Instance.new("Frame")
+shadow.Size = UDim2.fromOffset(312, 276)
+shadow.Position = UDim2.new(0.5, -156, 0.5, -130)
+shadow.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+shadow.BackgroundTransparency = 0.65
+shadow.BorderSizePixel = 0
+shadow.ZIndex = 0
+shadow.Parent = gui
+
+local shadowCorner = Instance.new("UICorner")
+shadowCorner.CornerRadius = UDim.new(0, 18)
+shadowCorner.Parent = shadow
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(312, 276)
+main.Position = UDim2.new(0.5, -156, 0.5, -138)
+main.BackgroundColor3 = Color3.fromRGB(238, 198, 122)
+main.BorderSizePixel = 0
+main.ClipsDescendants = true
+main.ZIndex = 2
+main.Parent = gui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 15)
+mainCorner.Parent = main
+
+local mainGrad = Instance.new("UIGradient")
+mainGrad.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 214, 144)),
+	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(236, 195, 116)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(224, 176, 94))
+})
+mainGrad.Rotation = 90
+mainGrad.Parent = main
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(15, 15, 17)
+mainStroke.Thickness = 2.5
+mainStroke.Parent = main
+
+local topTabs = Instance.new("Frame")
+topTabs.Size = UDim2.new(1, -24, 0, 42)
+topTabs.Position = UDim2.fromOffset(12, 10)
+topTabs.BackgroundTransparency = 1
+topTabs.ZIndex = 4
+topTabs.Parent = main
+
+local tabLeft = Instance.new("Frame")
+tabLeft.Size = UDim2.new(0.56, -4, 1, 0)
+tabLeft.BackgroundColor3 = Color3.fromRGB(16, 16, 18)
+tabLeft.BorderSizePixel = 0
+tabLeft.ZIndex = 4
+tabLeft.Parent = topTabs
+
+local tabLeftCorner = Instance.new("UICorner")
+tabLeftCorner.CornerRadius = UDim.new(0, 10)
+tabLeftCorner.Parent = tabLeft
+
+local tabLeftStroke = Instance.new("UIStroke")
+tabLeftStroke.Color = Color3.fromRGB(15, 15, 17)
+tabLeftStroke.Thickness = 2
+tabLeftStroke.Parent = tabLeft
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -14, 1, 0)
+title.Position = UDim2.fromOffset(12, 0)
+title.BackgroundTransparency = 1
+title.Text = "SOUR PATCH KIDZ"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 14
+title.Font = Enum.Font.GothamBold
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.ZIndex = 5
+title.Parent = tabLeft
+
+local tabRight = Instance.new("Frame")
+tabRight.Size = UDim2.new(0.44, -4, 1, 0)
+tabRight.Position = UDim2.new(0.56, 8, 0, 0)
+tabRight.BackgroundColor3 = Color3.fromRGB(22, 22, 24)
+tabRight.BorderSizePixel = 0
+tabRight.ZIndex = 4
+tabRight.Parent = topTabs
+
+local tabRightCorner = Instance.new("UICorner")
+tabRightCorner.CornerRadius = UDim.new(0, 10)
+tabRightCorner.Parent = tabRight
+
+local tabRightStroke = Instance.new("UIStroke")
+tabRightStroke.Color = Color3.fromRGB(15, 15, 17)
+tabRightStroke.Thickness = 2
+tabRightStroke.Parent = tabRight
+
+local minBtn = Instance.new("TextButton")
+minBtn.Size = UDim2.fromOffset(28, 28)
+minBtn.Position = UDim2.new(1, -36, 0.5, -14)
+minBtn.BackgroundColor3 = Color3.fromRGB(255, 206, 54)
+minBtn.Text = "-"
+minBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+minBtn.TextSize = 18
+minBtn.Font = Enum.Font.GothamBold
+minBtn.AutoButtonColor = false
+minBtn.ZIndex = 6
+minBtn.Parent = tabRight
+
+local minCorner = Instance.new("UICorner")
+minCorner.CornerRadius = UDim.new(1, 0)
+minCorner.Parent = minBtn
+
+local minStroke = Instance.new("UIStroke")
+minStroke.Color = Color3.fromRGB(15, 15, 17)
+minStroke.Thickness = 2
+minStroke.Parent = minBtn
+
+local minTextStroke = Instance.new("UIStroke")
+minTextStroke.Color = Color3.fromRGB(15, 15, 17)
+minTextStroke.Thickness = 1.5
+minTextStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+minTextStroke.Parent = minBtn
+
+local body = Instance.new("Frame")
+body.Size = UDim2.new(1, -24, 1, -60)
+body.Position = UDim2.fromOffset(12, 58)
+body.BackgroundTransparency = 1
+body.ZIndex = 3
+body.Parent = main
+
+local function makeYellowBtn(text, yPos)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 40)
+	btn.Position = UDim2.fromOffset(0, yPos)
+	btn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Text = ""
+	btn.AutoButtonColor = false
+	btn.ZIndex = 4
+	btn.Parent = body
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = btn
+
+	local grad = Instance.new("UIGradient")
+	grad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 214, 62)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(234, 156, 22))
+	})
+	grad.Rotation = 90
+	grad.Parent = btn
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(15, 15, 17)
+	stroke.Thickness = 2
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = btn
+
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.new(1, 0, 1, 0)
+	label.BackgroundTransparency = 1
+	label.Text = text
+	label.TextColor3 = Color3.fromRGB(255, 255, 255)
+	label.TextSize = 13
+	label.Font = Enum.Font.GothamBold
+	label.ZIndex = 5
+	label.Parent = btn
+
+	local textStroke = Instance.new("UIStroke")
+	textStroke.Color = Color3.fromRGB(15, 15, 17)
+	textStroke.Thickness = 1.6
+	textStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+	textStroke.Parent = label
+
+	return btn, grad, label
+end
+
+local giftBtn, giftGrad, giftLabel = makeYellowBtn("AUTO GIFT: OFF", 0)
+local autoBuildBtn, buildGrad, buildLabel = makeYellowBtn("AUTO TWEEN TYCOON: OFF", 48)
+local cashBtn, cashGrad, cashLabel = makeYellowBtn("AUTO COLLECT CASH: OFF", 96)
+local ugcBtn, ugcGrad, ugcLabel = makeYellowBtn("CLAIM UGC", 144)
+
+local creditSection = Instance.new("Frame")
+creditSection.Size = UDim2.new(1, 0, 0, 24)
+creditSection.Position = UDim2.fromOffset(0, 190)
+creditSection.BackgroundColor3 = Color3.fromRGB(16, 16, 18)
+creditSection.BorderSizePixel = 0
+creditSection.ZIndex = 4
+creditSection.Parent = body
+
+local creditCorner = Instance.new("UICorner")
+creditCorner.CornerRadius = UDim.new(0, 8)
+creditCorner.Parent = creditSection
+
+local creditStroke = Instance.new("UIStroke")
+creditStroke.Color = Color3.fromRGB(15, 15, 17)
+creditStroke.Thickness = 1.8
+creditStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+creditStroke.Parent = creditSection
+
+local creditLabel = Instance.new("TextLabel")
+creditLabel.Size = UDim2.new(1, 0, 1, 0)
+creditLabel.BackgroundTransparency = 1
+creditLabel.Text = "by @FhriiXPloit"
+creditLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+creditLabel.TextSize = 11
+creditLabel.Font = Enum.Font.GothamBold
+creditLabel.ZIndex = 5
+creditLabel.Parent = creditSection
+
+local creditTextStroke = Instance.new("UIStroke")
+creditTextStroke.Color = Color3.fromRGB(15, 15, 17)
+creditTextStroke.Thickness = 1.4
+creditTextStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+creditTextStroke.Parent = creditLabel
+
+local minimized = false
+local busy = false
+local autoGift = false
+local autoTweenBuild = false
+local autoCash = false
+local targetMainPos = main.Position
+local targetShadowPos = UDim2.new(targetMainPos.X.Scale, targetMainPos.X.Offset, targetMainPos.Y.Scale, targetMainPos.Y.Offset + 8)
+
+local function tween(obj, info, props)
+	local t = TweenService:Create(obj, info, props)
+	t:Play()
+	return t
+end
+
+local function getRoot()
+	local char = player.Character
+	return char and char:FindFirstChild("HumanoidRootPart")
+end
+
+local function getTargetPart(obj)
+	if not obj then return nil end
+	if obj:IsA("BasePart") then return obj end
+	if obj:IsA("Model") then
+		return obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart", true)
+	end
+	return obj:FindFirstChildWhichIsA("BasePart", true)
+end
+
+local function matchesPlayer(inst)
+	if not inst then return false end
+	if inst:IsA("ObjectValue") and inst.Value == player then return true end
+	if inst:IsA("StringValue") and (inst.Value == player.Name or inst.Value == tostring(player.UserId)) then return true end
+	if inst:IsA("IntValue") or inst:IsA("NumberValue") then
+		if inst.Value == player.UserId then return true end
+	end
+	if inst:IsA("TextLabel") or inst:IsA("TextButton") then
+		local t = tostring(inst.Text)
+		if t:find(player.Name, 1, true) or (player.DisplayName ~= "" and t:find(player.DisplayName, 1, true)) then
+			return true
+		end
+	end
+	return false
+end
+
+local function scanPlayerTycoon()
+	local tycoons = workspace:FindFirstChild("TYCOONS")
+	if not tycoons then return nil end
+
+	for _, tycoon in ipairs(tycoons:GetChildren()) do
+		local attrOwner = tycoon:GetAttribute("Owner") or tycoon:GetAttribute("Player") or tycoon:GetAttribute("UserId") or tycoon:GetAttribute("OwnerId")
+		if attrOwner == player or attrOwner == player.Name or attrOwner == player.UserId then
+			return tycoon
+		end
+
+		for _, desc in ipairs(tycoon:GetDescendants()) do
+			if matchesPlayer(desc) then
+				local n = desc.Name:lower()
+				if n:find("owner") or n:find("player") or n:find("plr") or n:find("claim") or desc:IsA("TextLabel") or desc:IsA("TextButton") then
+					return tycoon
+				end
+			end
+		end
+	end
+
+	local root = getRoot()
+	if root then
+		local nearest, bestDist = nil, math.huge
+		for _, tycoon in ipairs(tycoons:GetChildren()) do
+			local active = tycoon:FindFirstChild("ACTIVE_TYCOON")
+			if active then
+				local part = getTargetPart(active) or getTargetPart(tycoon)
+				if part then
+					local d = (part.Position - root.Position).Magnitude
+					if d < bestDist then
+						bestDist = d
+						nearest = tycoon
+					end
+				end
+			end
+		end
+		if nearest and bestDist < 260 then
+			return nearest
+		end
+	end
+
+	return nil
+end
+
+local function tweenToPart(part, yOffset)
+	local root = getRoot()
+	if not root or not part or not part.Parent then return false end
+	local dist = (root.Position - part.Position).Magnitude
+	local duration = math.clamp(dist / 220, 0.06, 0.22)
+	local t = TweenService:Create(
+		root,
+		TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut),
+		{ CFrame = part.CFrame + Vector3.new(0, yOffset or 3, 0) }
+	)
+	t:Play()
+	t.Completed:Wait()
+	return true
+end
+
+local function collectCashRemote()
+	pcall(function()
+		local packages = ReplicatedStorage:WaitForChild("Packages", 5)
+		local index = packages and packages:WaitForChild("_Index", 5)
+		local knit = index and index:WaitForChild("sleitnick_knit@1.7.0", 5):WaitForChild("knit", 5)
+		local services = knit and knit:WaitForChild("Services", 5)
+		local tycoonService = services and services:WaitForChild("TycoonService", 5)
+		local re = tycoonService and tycoonService:WaitForChild("RE", 5)
+		local collectCash = re and re:WaitForChild("CollectCash", 5)
+		if collectCash then
+			collectCash:FireServer()
+		end
+	end)
+end
+
+local function claimUGC(id)
+	pcall(function()
+		local Event = ReplicatedStorage.Packages._Index["sleitnick_knit@1.7.0"].knit.Services.UGCService.RF.GrantUGC
+		Event:InvokeServer(id or 1)
+	end)
+end
+
+local function isGiftGone(gift, part)
+	if not gift or not gift.Parent then
+		return true
+	end
+	if not part or not part.Parent then
+		return true
+	end
+	return false
+end
+
+local function getBuildTargets(active)
+	local targets = {}
+	local cashButtons = active and active:FindFirstChild("CashButtons")
+	if not cashButtons then return targets end
+
+	local slingShot = cashButtons:FindFirstChild("Sling Shot")
+	if slingShot then
+		local children = slingShot:GetChildren()
+		local target = children[7]
+		local p = getTargetPart(target)
+		if p then
+			table.insert(targets, p)
+		end
+	end
+
+	for _, btn in ipairs(cashButtons:GetChildren()) do
+		if btn.Name ~= "Sling Shot" then
+			local p = getTargetPart(btn)
+			if p then
+				table.insert(targets, p)
+			end
+		end
+	end
+
+	return targets
+end
+
+local function getGiftEntries(active)
+	local entries = {}
+	local structures = active and active:FindFirstChild("Structures")
+	if not structures then return entries end
+
+	for _, struct in ipairs(structures:GetChildren()) do
+		local gift = struct:FindFirstChild("Gift")
+		if gift then
+			local bbox = gift:FindFirstChild("BoundingBox")
+			local part = getTargetPart(bbox) or getTargetPart(gift)
+			if part and not isGiftGone(gift, part) then
+				table.insert(entries, { gift = gift, part = part })
+			end
+		end
+	end
+
+	return entries
+end
+
+local function runBuildTargets(targets)
+	for _, p in ipairs(targets) do
+		if not autoTweenBuild and not autoGift then break end
+		if p and p.Parent then
+			tweenToPart(p, 3)
+		end
+		task.wait(0.03)
+	end
+end
+
+local function autoTweenGiftStep()
+	if busy then return end
+	busy = true
+
+	local tycoon = scanPlayerTycoon()
+	local active = tycoon and tycoon:FindFirstChild("ACTIVE_TYCOON")
+	if not active then
+		busy = false
+		return
+	end
+
+	local buildTargets = getBuildTargets(active)
+	if #buildTargets > 0 then
+		runBuildTargets(buildTargets)
+	end
+
+	local entries = getGiftEntries(active)
+	for _, item in ipairs(entries) do
+		if not autoGift then break end
+		local gift = item.gift
+		local part = item.part
+
+		if not isGiftGone(gift, part) then
+			tweenToPart(part, 2.5)
+
+			local waitElapsed = 0
+			while autoGift and not isGiftGone(gift, part) and waitElapsed < 4 do
+				tweenToPart(part, 2.5)
+				task.wait(0.15)
+				waitElapsed += 0.15
+			end
+		end
+	end
+
+	busy = false
+end
+
+local function autoTweenBuildStep()
+	if busy then return end
+	busy = true
+
+	local tycoon = scanPlayerTycoon()
+	local active = tycoon and tycoon:FindFirstChild("ACTIVE_TYCOON")
+	if not active then
+		busy = false
+		return
+	end
+
+	local targets = getBuildTargets(active)
+	if #targets > 0 then
+		runBuildTargets(targets)
+	end
+
+	busy = false
+end
+
+task.spawn(function()
+	while gui.Parent do
+		if autoGift then
+			autoTweenGiftStep()
+		end
+		task.wait(0.2)
+	end
+end)
+
+task.spawn(function()
+	while gui.Parent do
+		if autoTweenBuild then
+			autoTweenBuildStep()
+		end
+		task.wait(0.15)
+	end
+end)
+
+task.spawn(function()
+	while gui.Parent do
+		if autoCash then
+			collectCashRemote()
+		end
+		task.wait(1)
+	end
+end)
+
+giftBtn.MouseButton1Click:Connect(function()
+	autoGift = not autoGift
+	if autoGift then
+		giftLabel.Text = "AUTO GIFT: ON"
+		giftGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 232, 92)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(242, 168, 24))
+		})
+	else
+		giftLabel.Text = "AUTO GIFT: OFF"
+		giftGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 214, 62)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(234, 156, 22))
+		})
+	end
+end)
+
+autoBuildBtn.MouseButton1Click:Connect(function()
+	autoTweenBuild = not autoTweenBuild
+	if autoTweenBuild then
+		buildLabel.Text = "AUTO TWEEN TYCOON: ON"
+		buildGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 232, 92)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(242, 168, 24))
+		})
+	else
+		buildLabel.Text = "AUTO TWEEN TYCOON: OFF"
+		buildGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 214, 62)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(234, 156, 22))
+		})
+	end
+end)
+
+cashBtn.MouseButton1Click:Connect(function()
+	autoCash = not autoCash
+	if autoCash then
+		cashLabel.Text = "AUTO COLLECT CASH: ON"
+		cashGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 232, 92)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(242, 168, 24))
+		})
+	else
+		cashLabel.Text = "AUTO COLLECT CASH: OFF"
+		cashGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 214, 62)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(234, 156, 22))
+		})
+	end
+end)
+
+ugcBtn.MouseButton1Click:Connect(function()
+	ugcLabel.Text = "CLAIMING..."
+	claimUGC(1)
+	ugcLabel.Text = "CLAIM UGC"
+end)
+
+minBtn.MouseButton1Click:Connect(function()
+	minimized = not minimized
+	if minimized then
+		minBtn.Text = "+"
+		tween(main, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+			Size = UDim2.fromOffset(312, 60)
+		})
+		tween(shadow, TweenInfo.new(0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+			Size = UDim2.fromOffset(312, 60)
+		})
+	else
+		minBtn.Text = "-"
+		tween(main, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Size = UDim2.fromOffset(312, 276)
+		})
+		tween(shadow, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Size = UDim2.fromOffset(312, 276)
+		})
+	end
+end)
+
+local dragging = false
+local dragStart, startPos
+
+topTabs.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = targetMainPos
+		tween(shadow, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundTransparency = 0.45
+		})
+
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+				tween(shadow, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					BackgroundTransparency = 0.65
+				})
+			end
+		end)
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local delta = input.Position - dragStart
+		targetMainPos = UDim2.new(
+			startPos.X.Scale,
+			startPos.X.Offset + delta.X,
+			startPos.Y.Scale,
+			startPos.Y.Offset + delta.Y
+		)
+		targetShadowPos = UDim2.new(
+			targetMainPos.X.Scale,
+			targetMainPos.X.Offset,
+			targetMainPos.Y.Scale,
+			targetMainPos.Y.Offset + 8
+		)
+	end
+end)
+
+RunService.RenderStepped:Connect(function(dt)
+	local alpha = math.clamp(dt * 24, 0, 1)
+	local shadowAlpha = math.clamp(dt * 12, 0, 1)
+
+	main.Position = main.Position:Lerp(targetMainPos, alpha)
+	shadow.Position = shadow.Position:Lerp(targetShadowPos, shadowAlpha)
+end)
+
+main.Size = UDim2.fromOffset(312, 0)
+shadow.Size = UDim2.fromOffset(312, 0)
+tween(main, TweenInfo.new(0.38, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+	Size = UDim2.fromOffset(312, 276)
+})
+tween(shadow, TweenInfo.new(0.44, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+	Size = UDim2.fromOffset(312, 276)
+})
